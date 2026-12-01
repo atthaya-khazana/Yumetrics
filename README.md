@@ -71,10 +71,8 @@ These figures are general estimates. They do not account for portion size, ingre
 ## Project Structure
 
 ```
-resnet_food_project/
+Yumetrics/
 ├── app.py              # Flask application: pages, API, and inference
-├── debug_helper.py     # Model and preprocessing verification
-├── quick_check.py      # Quick functionality test
 ├── requirements.txt    # Python dependencies
 ├── resnet_model.pth    # Trained ResNet34 weights
 ├── README.md
@@ -83,14 +81,14 @@ resnet_food_project/
 ├── static/
 │   └── img/            # Website images
 └── instance/
-    └── history.db      # Local database (keep out of version control)
+    └── history.db      # Local database (not included in the repository)
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.10 or newer
+- Python 3.13 (tested with 3.13.5)
 - The trained model file `resnet_model.pth` in the same folder as `app.py`
 
 ### Installation
@@ -104,23 +102,29 @@ venv\Scripts\activate
 # macOS or Linux
 source venv/bin/activate
 
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ### Run the Application
 
+The app reads the `SECRET_KEY` environment variable to sign login sessions, so set it before starting the server.
+
+macOS or Linux:
+
 ```bash
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
 python app.py
 ```
 
-Then open http://localhost:5000 in your browser.
+Windows (PowerShell):
 
-### Verify the Model (Optional)
-
-```bash
-python debug_helper.py
-python debug_helper.py --test-image path/to/image.jpg
+```powershell
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+python app.py
 ```
+
+Then open http://localhost:5000 in your browser. These commands create a new key on each run, which signs out existing sessions. Reuse the same value to stay logged in after a restart.
 
 ## API Endpoints
 
