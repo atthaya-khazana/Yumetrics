@@ -1,0 +1,2738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yumetrics — Know the calories before you eat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gut: 32px;
+        --nav: 78px;
+        --maxw: 1240px;
+        --forest: #0c3b2a;
+        --forest2: #14513a;
+        --lime: #86c440;
+        --lime-soft: #d9ecb8;
+        --cream: #f6efe7;
+        --paper: #fdfaf6;
+        --ink: #12281f;
+        --muted: #5f6f66;
+        --line: rgba(12, 59, 42, 0.14);
+        --r-lg: 28px;
+        --r-md: 18px;
+        --img-hero: url("/static/img/hero.jpg");
+        --img-about: url("/static/img/about.jpg");
+        --img-cta: url("/static/img/cta.jpg");
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: "Urbanist", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 var(--gut);
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+      }
+      body:not(.is-home) main {
+        padding-top: var(--nav);
+        min-height: calc(100vh + 80px);
+      }
+      .no-footer footer {
+        display: none;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .food-photo {
+        background:
+          var(--photo) center/cover,
+          linear-gradient(150deg, #e8dccb, #cdbf9f);
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--nav);
+        z-index: 50;
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 14px var(--gut);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pill {
+        background: rgba(253, 250, 246, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--forest);
+        border: 0;
+        background: rgba(253, 250, 246, 0.92);
+      }
+      .logo svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .logo .bg {
+        fill: var(--forest);
+      }
+      .logo .fk {
+        stroke: #fff;
+        fill: none;
+      }
+      .logo .lf {
+        fill: var(--lime);
+      }
+      .nav-links {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+        padding: 5px;
+        margin: 0 auto;
+      }
+      .nav-links a {
+        display: block;
+        padding: 8px 16px;
+        border-radius: 99px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: var(--forest);
+      }
+      .nav-links a.active {
+        background: var(--forest);
+        color: #fff;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 99px;
+        padding: 13px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        transition:
+          transform 0.15s,
+          background 0.2s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-dark {
+        background: var(--forest);
+        color: #fff;
+      }
+      .btn-dark:hover {
+        background: var(--forest2);
+      }
+      .btn-lime {
+        background: var(--lime);
+        color: var(--forest);
+      }
+      .btn-lime:hover {
+        background: #97d14d;
+      }
+      .btn-line {
+        background: transparent;
+        color: var(--forest);
+        border: 1.5px solid currentColor;
+      }
+      .btn .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--forest);
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        margin-right: -10px;
+      }
+      .burger {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-content: center;
+        gap: 4px;
+        margin-left: auto;
+      }
+      .burger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--forest);
+        border-radius: 2px;
+      }
+
+      .hero {
+        width: calc(100% - 2 * var(--gut));
+        max-width: calc(var(--maxw) - 2 * var(--gut));
+        margin: var(--nav) auto 16px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: calc(100svh - var(--nav) - 16px);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        scroll-margin-top: var(--nav);
+        background: var(--cream);
+      }
+      .hero-text {
+        padding: clamp(24px, 5vh, 56px) 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: clamp(36px, min(5vw, 9.5vh), 72px);
+        line-height: 1;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        color: var(--forest);
+      }
+      .hero-sub {
+        margin: 20px 0 clamp(20px, 4vh, 32px);
+        max-width: 460px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .hero-img {
+        min-height: 380px;
+        background:
+          var(--img-hero) center/cover,
+          linear-gradient(135deg, #6fa04a, #0c3b2a);
+      }
+      .hcard {
+        max-width: 440px;
+        background: var(--paper);
+        border-radius: var(--r-md);
+        padding: 22px 24px;
+      }
+      .hcard h3 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--forest);
+      }
+      .hcard p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 6px 0 18px;
+      }
+
+      .band {
+        min-height: 100svh;
+        padding: var(--nav) 0 24px;
+        display: flex;
+        align-items: center;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .band > .wrap {
+        width: 100%;
+      }
+      .band.cream {
+        background: var(--cream);
+      }
+      .why-h {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .big {
+        font-size: clamp(32px, min(5vw, 8.5vh), 64px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        color: var(--forest);
+      }
+      .head-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: 240px repeat(3, 1fr);
+        gap: 18px;
+        margin-top: clamp(24px, 6vh, 48px);
+        align-items: start;
+      }
+      .steps p.lead {
+        font-size: 14px;
+        color: var(--muted);
+        padding-top: 8px;
+      }
+      .step {
+        background: var(--cream);
+        border-radius: var(--r-md);
+        padding: 28px;
+      }
+      .ibox {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--forest);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+      }
+      .ibox svg {
+        width: 26px;
+        height: 26px;
+      }
+      .step b {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .step span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .scan {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: var(--cream);
+      }
+      .scan-side {
+        background: var(--forest);
+        color: #fff;
+        padding: 44px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+      }
+      .scan-side h1 {
+        font-size: clamp(30px, 3.4vw, 44px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .scan-side p {
+        opacity: 0.8;
+        font-size: 15px;
+      }
+      .scan-side h4 {
+        font-size: 14px;
+        font-weight: 600;
+        opacity: 0.7;
+        margin-bottom: -8px;
+      }
+      .foodrow {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .foodrow div {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .foodrow i {
+        display: block;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        margin: 0 auto 8px;
+      }
+      .scan-main {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        justify-content: center;
+      }
+      .dropzone {
+        border: 2px dashed rgba(12, 59, 42, 0.3);
+        border-radius: var(--r-md);
+        height: 400px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: var(--paper);
+        transition: 0.2s;
+      }
+      .dropzone.drag-over {
+        border-color: var(--lime);
+        background: #f3f9e8;
+      }
+      .dropzone input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+      }
+      .dropzone.preview-mode {
+        border-style: solid;
+        border-color: var(--line);
+        background: #fff;
+      }
+      .dz-empty {
+        padding: 32px;
+      }
+      .dz-empty p {
+        color: var(--muted);
+        margin: 8px 0 18px;
+      }
+      .dz-empty .btn {
+        position: relative;
+        z-index: 2;
+      }
+      .dz-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #eee3d2;
+        display: grid;
+        place-items: center;
+        margin: 0 auto;
+        color: var(--forest);
+      }
+      .dz-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      #preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      #dropzone-preview {
+        position: absolute;
+        inset: 0;
+      }
+      .change {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        z-index: 3;
+        background: var(--forest);
+        color: #fff;
+        border: 0;
+        border-radius: 99px;
+        padding: 9px 18px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .analyzing-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(12, 59, 42, 0.7);
+        display: none;
+        place-items: center;
+        align-content: center;
+        gap: 12px;
+        color: #fff;
+        z-index: 4;
+        font-weight: 600;
+      }
+      .analyzing-overlay.show {
+        display: grid;
+      }
+      .spinner {
+        width: 38px;
+        height: 38px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: var(--lime);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .result-panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        padding: 22px 24px;
+      }
+      .result-panel h3 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .r-main {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .r-main div:last-child {
+        text-align: right;
+      }
+      .r-value {
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--forest);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .r-value span {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+      .r-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .r-meta {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .r-conf {
+        display: inline-block;
+        background: var(--lime-soft);
+        color: var(--forest);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .result-panel.rejected {
+        border-color: #e9b8ad;
+      }
+      .rejected .r-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #b3402a;
+        line-height: 1.3;
+      }
+      .rejected .r-conf {
+        margin-top: 14px;
+        background: #f4ece6;
+        color: var(--ink);
+      }
+      .error-alert {
+        margin-top: 14px;
+        background: #fdeceb;
+        color: #a3321f;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+
+      .rail {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: clamp(20px, 4vh, 36px) 0 8px;
+        scrollbar-width: none;
+      }
+      .rail::-webkit-scrollbar {
+        display: none;
+      }
+      .fcard {
+        flex: 0 0 300px;
+        scroll-snap-align: start;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        text-align: left;
+      }
+      .fcard .ph {
+        height: clamp(220px, 46vh, 320px);
+        border-radius: var(--r-md);
+        position: relative;
+      }
+      .fcard .ph em {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        transition: 0.2s;
+      }
+      .fcard:hover .ph em {
+        background: var(--lime);
+      }
+      .fcard b {
+        display: block;
+        margin-top: 14px;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .fcard span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .arrows {
+        display: flex;
+        gap: 10px;
+      }
+      .arrows button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid var(--forest);
+        background: none;
+        color: var(--forest);
+        font-size: 18px;
+      }
+      .arrows button:hover {
+        background: var(--forest);
+        color: #fff;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+      }
+      .split .ph {
+        border-radius: var(--r-md);
+        background:
+          var(--img-about) center/cover,
+          linear-gradient(150deg, #9cc36a, #2e6a3a);
+      }
+      .split .copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .split .big {
+        font-size: clamp(28px, min(3.6vw, 6.5vh), 50px);
+        margin-top: -0.11em;
+        text-wrap: balance;
+      }
+      .split p {
+        color: var(--muted);
+        margin: clamp(12px, 2vh, 18px) 0 clamp(16px, 3vh, 28px);
+        text-align: justify;
+        hyphens: auto;
+      }
+      .chart {
+        align-self: stretch;
+        margin-bottom: clamp(18px, 3.5vh, 30px);
+      }
+      .chart figcaption {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--forest);
+        margin-bottom: 8px;
+      }
+      .chart ul {
+        list-style: none;
+      }
+      .chart li {
+        display: grid;
+        grid-template-columns: 56px 1fr 52px;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        padding: clamp(3px, 0.7vh, 6px) 0;
+      }
+      .chart i {
+        display: block;
+        height: 12px;
+        background: var(--cream);
+        border-radius: 0 4px 4px 0;
+      }
+      .chart i::after {
+        content: "";
+        display: block;
+        width: var(--v);
+        height: 100%;
+        background: var(--forest2);
+        border-radius: 0 4px 4px 0;
+        transition: background 0.2s;
+      }
+      .chart li:hover i::after {
+        background: var(--lime);
+      }
+      .chart b {
+        text-align: right;
+        color: var(--forest);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .acc {
+        background: var(--paper);
+        border-radius: var(--r-md);
+        padding: 8px 28px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .acc-item {
+        border-bottom: 1px solid var(--line);
+      }
+      .acc-item:last-child {
+        border: 0;
+      }
+      .acc-q {
+        width: 100%;
+        background: none;
+        border: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--forest);
+        text-align: left;
+      }
+      .acc-q::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid var(--forest);
+        border-bottom: 2px solid var(--forest);
+        transform: rotate(45deg);
+        margin: -4px 4px 0 0;
+        transition: transform 0.25s;
+      }
+      .acc-item.open .acc-q::after {
+        transform: rotate(-135deg);
+        margin-top: 4px;
+      }
+      .acc-a {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s;
+      }
+      .acc-item.open .acc-a {
+        grid-template-rows: 1fr;
+      }
+      .acc-a div {
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 620px;
+      }
+      .acc-a div p {
+        padding-bottom: 20px;
+      }
+
+      .cta {
+        min-height: calc(100svh - var(--foot, 260px));
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #fff;
+        padding: var(--nav) 24px 32px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background:
+          linear-gradient(rgba(6, 30, 20, 0.45), rgba(6, 30, 20, 0.6)),
+          var(--img-cta) center/cover,
+          linear-gradient(135deg, #3b7a2c, #0c3b2a);
+      }
+      .cta h2 {
+        font-size: clamp(28px, 4vw, 46px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 22px;
+      }
+      footer {
+        background: var(--forest);
+        color: #dfeee4;
+        padding: 40px max(var(--gut), calc((100% - var(--maxw)) / 2 + var(--gut))) 20px;
+      }
+      .f-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 32px;
+      }
+      footer h4 {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      footer li {
+        list-style: none;
+        font-size: 14px;
+        margin-bottom: 8px;
+        opacity: 0.8;
+        cursor: pointer;
+      }
+      footer li:hover {
+        opacity: 1;
+      }
+      footer .logo {
+        background: none;
+        color: #fff;
+        padding: 0;
+        margin-bottom: 12px;
+      }
+      footer .logo .bg {
+        fill: #fff;
+      }
+      footer .logo .fk {
+        stroke: var(--forest);
+      }
+      footer .logo .lf {
+        fill: #5fa02a;
+      }
+      footer p {
+        font-size: 14px;
+        opacity: 0.75;
+        max-width: 260px;
+      }
+      .f-bot {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 13px;
+        opacity: 0.65;
+      }
+
+      .inner {
+        padding: 48px 0 140px;
+      }
+      .inner .big {
+        margin-bottom: 12px;
+      }
+      .inner .sub {
+        color: var(--muted);
+        margin-bottom: 36px;
+      }
+      .tbl-wrap {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .mt th {
+        text-align: left;
+        padding: 16px 24px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      .mt td {
+        padding: 16px 24px;
+      }
+      .mt .r {
+        text-align: right;
+      }
+      .mt .k {
+        text-align: right;
+        font-weight: 700;
+        color: var(--forest);
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+      }
+      tr:hover td {
+        background: rgba(134, 196, 64, 0.1);
+      }
+      .thumb {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: var(--cream);
+      }
+      .scan-item {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .scan-item small {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      html:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .modal {
+        margin: auto;
+        border: 0;
+        padding: 0;
+        width: min(720px, calc(100% - 32px));
+        max-width: none;
+        max-height: none;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 30px 80px rgba(6, 30, 20, 0.35);
+      }
+      .modal[open] {
+        animation: pop 0.22s ease-out;
+      }
+      .modal::backdrop {
+        background: rgba(6, 30, 20, 0.55);
+        backdrop-filter: blur(3px);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.98);
+        }
+      }
+      .m-box {
+        display: flex;
+        flex-direction: column;
+        height: min(700px, calc(100dvh - 32px));
+      }
+      .m-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 24px 16px;
+      }
+      .m-img {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        flex: none;
+      }
+      .m-head h2 {
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--forest);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .m-head p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .m-close {
+        margin-left: auto;
+        align-self: flex-start;
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--cream);
+        color: var(--forest);
+        font-size: 15px;
+      }
+      .m-close:hover {
+        background: var(--lime-soft);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 24px 14px;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 0 14px;
+      }
+      .search:focus-within {
+        border-color: var(--forest);
+      }
+      .search svg {
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+        flex: none;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 15px;
+        padding: 11px 0;
+        outline: none;
+      }
+      .m-body {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        border-top: 1px solid var(--line);
+      }
+      .ft {
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        text-align: center;
+      }
+      .ft th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 0;
+        background: var(--cream);
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      .ft th button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 11px 12px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .ft th button::before {
+        content: "";
+        width: 10px;
+        flex: none;
+      }
+      .ft th button:hover,
+      .ft th[aria-sort] button {
+        color: var(--forest);
+      }
+      .ft th button:focus-visible {
+        outline-offset: -3px;
+      }
+      .ft th svg {
+        width: 10px;
+        height: 14px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ft th path {
+        opacity: 0.5;
+      }
+      .ft th[aria-sort] path {
+        opacity: 0.2;
+      }
+      .ft th[aria-sort="ascending"] .up,
+      .ft th[aria-sort="descending"] .down {
+        opacity: 1;
+        stroke-width: 2.2;
+      }
+      .ft td {
+        padding: 13px 12px;
+      }
+      .ft tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .ft th.code,
+      .ft th.num {
+        width: 24%;
+      }
+      .ft .code,
+      .ft .num {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .ft td.code {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .ft td.num {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--forest);
+      }
+      .ft td:nth-child(2) {
+        text-align: left;
+      }
+      .m-foot {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 12px 24px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .about {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-bottom: 20px;
+      }
+      .inner .about h1 {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .about p {
+        color: var(--muted);
+        font-size: 17px;
+        margin-bottom: 22px;
+        text-align: justify;
+        hyphens: auto;
+      }
+      .auth {
+        max-width: 440px;
+        margin: 0 auto;
+        background: var(--cream);
+        border-radius: var(--r-lg);
+        padding: 36px;
+      }
+      .auth h2 {
+        font-size: 30px;
+        color: var(--forest);
+        letter-spacing: -0.03em;
+      }
+      .auth .sub {
+        margin: 6px 0 22px;
+        font-size: 14px;
+      }
+      .fg {
+        margin-bottom: 14px;
+      }
+      .fg label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .inp {
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        font: inherit;
+        font-size: 15px;
+      }
+      .inp:focus {
+        outline: none;
+        border-color: var(--forest);
+      }
+      .inp[readonly] {
+        background: #efe9df;
+      }
+      .auth .btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .switch {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 18px;
+        color: var(--muted);
+      }
+      .link {
+        color: var(--forest);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .stats {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .stats div {
+        flex: 1;
+        min-width: 150px;
+        background: var(--cream);
+        border-radius: var(--r-md);
+        padding: 18px 22px;
+      }
+      .stats #stat-top {
+        font-size: 24px;
+        padding-top: 6px;
+      }
+      #clear-history-btn {
+        margin-bottom: 36px;
+      }
+      .stats small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .stats b {
+        display: block;
+        font-size: 32px;
+        color: var(--forest);
+        letter-spacing: -0.03em;
+      }
+      .empty {
+        text-align: center;
+        padding: 70px 20px;
+        color: var(--muted);
+      }
+      .empty h3 {
+        color: var(--forest);
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+      .del {
+        background: none;
+        border: 0;
+        color: #a8b3ab;
+        font-size: 18px;
+      }
+      .del:hover {
+        color: #b3402a;
+      }
+      .box {
+        background: var(--cream);
+        border-radius: var(--r-md);
+        padding: 26px;
+        overflow-x: auto;
+      }
+      .box h3 {
+        margin-bottom: 18px;
+        color: var(--forest);
+      }
+      .box + .box {
+        margin-top: 18px;
+      }
+      .inner.narrow {
+        max-width: 700px;
+      }
+
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 30, 20, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        z-index: 90;
+      }
+      .ov.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .side {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 100%;
+        background: var(--forest);
+        color: #fff;
+        z-index: 91;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition:
+          transform 0.35s,
+          visibility 0.35s;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .side.open {
+        transform: none;
+        visibility: visible;
+      }
+      .side button {
+        background: none;
+        border: 0;
+        color: #dfeee4;
+        text-align: left;
+        padding: 12px 10px;
+        border-radius: 12px;
+        font-size: 16px;
+        width: 100%;
+      }
+      .side button:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .side .x {
+        align-self: flex-end;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        text-align: center;
+        padding: 0;
+      }
+      .side small {
+        opacity: 0.6;
+        font-size: 13px;
+        margin: 10px 10px 8px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translate(-50%, 90px);
+        visibility: hidden;
+        background: var(--forest);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 99px;
+        font-weight: 600;
+        font-size: 14px;
+        transition:
+          transform 0.3s,
+          visibility 0.3s;
+        z-index: 99;
+      }
+      .toast.show {
+        transform: translate(-50%, 0);
+        visibility: visible;
+      }
+
+      @media (min-width: 861px) and (min-height: 560px) {
+        html:has(body.is-home) {
+          scroll-snap-type: y mandatory;
+        }
+      }
+      @media (min-width: 861px) and (max-height: 660px) {
+        .hero h1 {
+          font-size: clamp(36px, min(4.6vw, 8.4vh), 60px);
+        }
+        .hero-sub {
+          margin: 14px 0 18px;
+        }
+        .hcard {
+          padding: 16px 20px;
+        }
+        .hcard p {
+          margin: 4px 0 12px;
+        }
+      }
+      @media (max-height: 700px) {
+        .m-head {
+          padding: 14px 24px 10px;
+        }
+        .m-img {
+          width: 46px;
+          height: 46px;
+        }
+        .search {
+          margin-bottom: 10px;
+        }
+        .search input {
+          padding: 8px 0;
+        }
+        .ft td {
+          padding-top: 10px;
+          padding-bottom: 10px;
+        }
+        .m-foot {
+          padding-top: 9px;
+          padding-bottom: 9px;
+        }
+      }
+      @media (max-width: 860px) {
+        :root {
+          --gut: 16px;
+        }
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .hero-text {
+          padding: 32px 22px;
+          order: 2;
+        }
+        .hero-img {
+          min-height: 280px;
+          order: 1;
+        }
+        .split,
+        .f-grid {
+          grid-template-columns: 1fr;
+        }
+        .split .ph {
+          height: auto;
+          aspect-ratio: 4/3;
+        }
+        .steps {
+          grid-template-columns: 1fr 1fr;
+        }
+        .steps p.lead {
+          grid-column: 1/-1;
+        }
+        .scan {
+          grid-template-columns: 1fr;
+        }
+        .scan-side {
+          padding: 28px 22px;
+        }
+        .scan-main {
+          padding: 18px;
+        }
+        .band {
+          display: block;
+          min-height: 0;
+          padding: 64px 0;
+        }
+        .cta {
+          min-height: 320px;
+          padding: 64px 24px;
+        }
+        footer {
+          padding: 32px var(--gut) 16px;
+        }
+        .mt th,
+        .mt td {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 520px) {
+        .dz-empty br {
+          display: none;
+        }
+        .m-head,
+        .m-foot {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .search {
+          margin-left: 16px;
+          margin-right: 16px;
+        }
+        .ft th button {
+          padding-left: 4px;
+          padding-right: 4px;
+          gap: 4px;
+        }
+        .ft th button::before {
+          display: none;
+        }
+        .ft td {
+          padding-left: 6px;
+          padding-right: 6px;
+          font-size: 13px;
+        }
+        .ft th.code {
+          width: 25%;
+        }
+        .ft th.num {
+          width: 34%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="is-home">
+    <nav>
+      <button class="logo pill" data-page="home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle class="bg" cx="16" cy="16" r="16" />
+          <path
+            class="fk"
+            d="M9.5 8v5a2.5 2.5 0 0 0 5 0V8M12 8v16"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path class="lf" d="M18.5 23c0-6 2.5-9.5 8-9.5 0 6-2.5 9.5-8 9.5z" />
+        </svg>
+        Yumetrics
+      </button>
+      <ul class="nav-links pill">
+        <li><a href="#" class="nav-item active" data-page="home">Home</a></li>
+        <li><a href="#" class="nav-item" data-page="scan">Scan</a></li>
+        <li><a href="#" class="nav-item" data-page="history">History</a></li>
+        <li><a href="#" class="nav-item" data-page="about">About</a></li>
+      </ul>
+      <button class="btn btn-dark nav-cta" data-page="scan">Scan a meal</button>
+      <button class="burger pill" onclick="openSidebar()" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="ov" id="ov" onclick="closeSidebar()"></div>
+    <aside class="side" id="side">
+      <button class="x" onclick="closeSidebar()" aria-label="Close">✕</button>
+      <small id="sidebar-user-email">Estimate calories from your food photo</small>
+      <div id="side-guest">
+        <button data-page="login">Login</button>
+        <button data-page="signup">Create account</button>
+      </div>
+      <div id="side-user" hidden>
+        <button data-page="profile">My profile</button>
+        <button onclick="doLogout()">Log out</button>
+      </div>
+      <small>Menu</small>
+      <button data-page="home">Home</button>
+      <button data-page="scan">Scan</button>
+      <button data-page="history">History</button>
+      <button data-page="about">About</button>
+    </aside>
+    <div class="toast" id="toast"></div>
+
+    <main>
+      <div class="page active" id="home-page">
+        <header class="hero">
+          <div class="hero-text">
+            <h1>See the calories in any meal, from one photo.</h1>
+            <p class="hero-sub">
+              Snap a burger, donut, pizza, fries or taco. Yumetrics names it and gives you the
+              calories in seconds.
+            </p>
+            <div class="hcard">
+              <h3>Scan your plate</h3>
+              <p>Upload a photo and get the food name, calories and a confidence score.</p>
+              <button class="btn btn-dark" data-page="scan">
+                Upload a photo
+                <span class="dot">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-img" role="img" aria-label="Fresh food"></div>
+        </header>
+
+        <section class="band">
+          <div class="wrap">
+            <div class="head-row">
+              <h2 class="big">
+                Three steps from photo
+                <br />
+                to calorie count
+              </h2>
+            </div>
+            <div class="steps">
+              <p class="lead">
+                No account needed to try it. Log in if you want your scans saved to your history.
+              </p>
+              <div class="step">
+                <div class="ibox">
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                    />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                </div>
+                <b>Upload a photo</b>
+                <span>A clear, well-lit shot works best.</span>
+              </div>
+              <div class="step">
+                <div class="ibox">
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"
+                    />
+                    <circle cx="12" cy="12" r="3.5" />
+                  </svg>
+                </div>
+                <b>Food is detected</b>
+                <span>The model picks one of five foods.</span>
+              </div>
+              <div class="step">
+                <div class="ibox">
+                  <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"
+                    />
+                  </svg>
+                </div>
+                <b>Read your result</b>
+                <span>Calories plus how sure the model is.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="wrap">
+            <div class="head-row">
+              <h2 class="big">What Yumetrics can recognize</h2>
+              <div class="arrows">
+                <button onclick="scrollRail(-1)" aria-label="Previous">←</button>
+                <button onclick="scrollRail(1)" aria-label="Next">→</button>
+              </div>
+            </div>
+            <div class="rail" id="rail"></div>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="wrap">
+            <div class="split">
+              <div class="ph"></div>
+              <div class="copy">
+                <h2 class="big">Built on real nutrition data, not guesses</h2>
+                <p>
+                  Yumetrics uses a ResNet34 image model trained and tested on 9,618 photos to
+                  recognize five foods with 94.91% accuracy on unseen images, providing calorie
+                  estimates based on USDA FNDDS 2021–2023 category averages that remain approximate
+                  and can vary with lighting, angle, and photo quality.
+                </p>
+                <figure class="chart">
+                  <figcaption>Accuracy by food</figcaption>
+                  <ul>
+                    <li>
+                      <span>Burger</span>
+                      <i style="--v: 88.3%" aria-hidden="true"></i>
+                      <b>88.3%</b>
+                    </li>
+                    <li>
+                      <span>Donut</span>
+                      <i style="--v: 97.9%" aria-hidden="true"></i>
+                      <b>97.9%</b>
+                    </li>
+                    <li>
+                      <span>Fries</span>
+                      <i style="--v: 95.7%" aria-hidden="true"></i>
+                      <b>95.7%</b>
+                    </li>
+                    <li>
+                      <span>Pizza</span>
+                      <i style="--v: 96.9%" aria-hidden="true"></i>
+                      <b>96.9%</b>
+                    </li>
+                    <li>
+                      <span>Taco</span>
+                      <i style="--v: 94.8%" aria-hidden="true"></i>
+                      <b>94.8%</b>
+                    </li>
+                  </ul>
+                </figure>
+                <button class="btn btn-dark" data-page="about">
+                  Learn more about us
+                  <span class="dot">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band cream">
+          <div class="wrap">
+            <h2 class="big why-h">Why Yumetrics?</h2>
+            <div class="acc">
+              <div class="acc-item open">
+                <button class="acc-q">Fast, one-photo results</button>
+                <div class="acc-a">
+                  <div>
+                    <p>
+                      Upload once and see the food, calories and confidence in a few seconds. No
+                      forms, no typing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-q">Numbers you can trace</button>
+                <div class="acc-a">
+                  <div>
+                    <p>Every estimate comes from FNDDS items. Select a food card to browse them.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-q">Clear about its limits</button>
+                <div class="acc-a">
+                  <div>
+                    <p>
+                      Portion size and cooking method change real calories. Yumetrics shows averages
+                      and says so.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-q">Your photos stay yours</button>
+                <div class="acc-a">
+                  <div>
+                    <p>
+                      Images are only used for detection and stored in your personal history if you
+                      are logged in.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div>
+            <h2>
+              Curious what's on your plate?
+              <br />
+              Scan it now.
+            </h2>
+            <button class="btn btn-lime" data-page="scan">Upload a photo</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="scan-page">
+        <div class="wrap inner">
+          <div class="scan">
+            <aside class="scan-side">
+              <h1>Try it with your own photo</h1>
+              <p>
+                Upload a picture and Yumetrics will tell you what it is and roughly how many
+                calories it has.
+              </p>
+              <h4>Works with these 5 foods</h4>
+              <div class="foodrow" id="foodrow"></div>
+            </aside>
+            <div class="scan-main" id="upload-wrapper">
+              <div class="dropzone" id="dropzone">
+                <input
+                  type="file"
+                  accept="image/*"
+                  id="file-input"
+                  aria-label="Choose a food photo"
+                />
+                <div class="dz-empty" id="dropzone-empty">
+                  <div class="dz-icon">
+                    <svg
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                      />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </div>
+                  <p>
+                    Drop a photo of one of the 5 supported foods here,
+                    <br />
+                    or pick one from your device.
+                  </p>
+                  <button class="btn btn-dark" onclick="fileInput.click()">Choose photo</button>
+                </div>
+                <div id="dropzone-preview" hidden>
+                  <img id="preview-img" src="" alt="Your photo" />
+                  <button class="change" onclick="resetUpload()">Change photo</button>
+                </div>
+                <div class="analyzing-overlay" id="analyzing-overlay">
+                  <div class="spinner"></div>
+                  Analyzing your photo…
+                </div>
+              </div>
+              <div class="result-panel" id="result-panel" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="about-page">
+        <div class="wrap inner">
+          <div class="about">
+            <h1 class="big">About Yumetrics</h1>
+            <p>
+              Yumetrics makes understanding food easier and more accessible. We believe that knowing
+              what you eat should not be complicated. Identifying a meal and finding out its calorie
+              content can take time and effort. With Yumetrics, you can simply upload a food photo
+              and let AI do the work. Our platform uses artificial intelligence to recognize food
+              images and estimate their calorie content across five categories: Burgers, Donuts,
+              Pizza, Fries, and Tacos. By combining AI-powered image recognition with the Food and
+              Nutrient Database for Dietary Studies (FNDDS), Yumetrics provides users with a
+              convenient way to explore food information and better understand what they eat.
+            </p>
+            <p>
+              We understand that calorie estimates may vary depending on portion size, ingredients,
+              and preparation methods. Therefore, our results are intended as general estimates
+              rather than exact nutritional measurements. Our goal is to make food information
+              easier to access through a simple, convenient, and user-friendly experience. With
+              Yumetrics, discovering what's on your plate is just a photo away.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="login-page">
+        <div class="wrap inner">
+          <div class="auth">
+            <h2>Welcome back</h2>
+            <p class="sub">Log in to see your scan history.</p>
+            <div class="fg">
+              <label for="login-email">Email</label>
+              <input class="inp" type="email" id="login-email" placeholder="you@example.com" />
+            </div>
+            <div class="fg">
+              <label for="login-password">Password</label>
+              <input class="inp" type="password" id="login-password" />
+            </div>
+            <button class="btn btn-dark" onclick="doLogin()">Log in</button>
+            <p class="switch">
+              New here?
+              <a class="link" data-page="signup">Create an account</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="signup-page">
+        <div class="wrap inner">
+          <div class="auth">
+            <h2>Create your account</h2>
+            <p class="sub">Save every scan to your own history.</p>
+            <div class="fg">
+              <label for="signup-name">Full name</label>
+              <input class="inp" id="signup-name" />
+            </div>
+            <div class="fg">
+              <label for="signup-email">Email</label>
+              <input class="inp" type="email" id="signup-email" />
+            </div>
+            <div class="fg">
+              <label for="signup-phone">Phone number</label>
+              <input class="inp" type="tel" id="signup-phone" placeholder="08xx-xxxx-xxxx" />
+            </div>
+            <div class="fg">
+              <label for="signup-password">Password</label>
+              <input
+                class="inp"
+                type="password"
+                id="signup-password"
+                placeholder="At least 8 characters"
+              />
+            </div>
+            <button class="btn btn-dark" onclick="doSignup()">Create account</button>
+            <p class="switch">
+              Already registered?
+              <a class="link" data-page="login">Log in</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="profile-page">
+        <div class="wrap inner narrow">
+          <h1 class="big" id="profile-display-name">Profile</h1>
+          <p class="sub" id="profile-display-email"></p>
+          <div class="box">
+            <h3>Personal information</h3>
+            <div class="fg">
+              <label>Full name</label>
+              <input class="inp" id="input-name" readonly />
+            </div>
+            <div class="fg">
+              <label>Email</label>
+              <input class="inp" id="input-email" readonly />
+            </div>
+            <div class="fg">
+              <label>Phone number</label>
+              <input class="inp" id="input-phone" readonly />
+            </div>
+            <button class="btn btn-dark" id="profile-edit-btn" onclick="toggleProfileEdit()">
+              Edit profile
+            </button>
+            <button
+              class="btn btn-line"
+              id="profile-cancel-btn"
+              hidden
+              onclick="cancelProfileEdit()"
+            >
+              Cancel
+            </button>
+          </div>
+          <div class="box">
+            <h3>Change password</h3>
+            <div class="fg">
+              <label>Current password</label>
+              <input class="inp" type="password" id="input-old-password" />
+            </div>
+            <div class="fg">
+              <label>New password</label>
+              <input
+                class="inp"
+                type="password"
+                id="input-new-password"
+                placeholder="At least 8 characters"
+              />
+            </div>
+            <div class="fg">
+              <label>Confirm new password</label>
+              <input class="inp" type="password" id="input-confirm-password" />
+            </div>
+            <button class="btn btn-dark" onclick="doChangePassword()">Save password</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="history-page">
+        <div class="wrap inner">
+          <div class="head-row">
+            <div>
+              <h1 class="big">Scan history</h1>
+              <p class="sub" id="history-count-label">Your food scan results</p>
+            </div>
+            <button class="btn btn-line" id="clear-history-btn" hidden onclick="clearHistory()">
+              Clear all
+            </button>
+          </div>
+          <div class="stats" id="history-summary" hidden>
+            <div>
+              <small>Total scans</small>
+              <b id="stat-total">0</b>
+            </div>
+            <div>
+              <small>Average calories</small>
+              <b id="stat-avg">0</b>
+            </div>
+            <div>
+              <small>Most scanned</small>
+              <b id="stat-top">—</b>
+            </div>
+          </div>
+          <div class="empty" id="history-empty"></div>
+          <div class="tbl-wrap" id="history-table-wrapper" hidden>
+            <table class="mt">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Food</th>
+                  <th>Confidence</th>
+                  <th class="r">Calories</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="f-grid">
+        <div>
+          <div class="logo">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="bg" cx="16" cy="16" r="16" />
+              <path
+                class="fk"
+                d="M9.5 8v5a2.5 2.5 0 0 0 5 0V8M12 8v16"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path class="lf" d="M18.5 23c0-6 2.5-9.5 8-9.5 0 6-2.5 9.5-8 9.5z" />
+            </svg>
+            Yumetrics
+          </div>
+          <p>Estimate calories from a single food photo.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li data-page="home">Home</li>
+            <li data-page="scan">Scan</li>
+            <li data-page="history">History</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <ul>
+            <li data-page="about">About</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li data-page="login">Log in</li>
+            <li data-page="signup">Sign up</li>
+          </ul>
+        </div>
+      </div>
+      <div class="f-bot">
+        © 2026 Yumetrics. Calorie values are estimates based on FNDDS averages.
+      </div>
+    </footer>
+
+    <dialog class="modal" id="food-modal" aria-labelledby="detail-title">
+      <div class="m-box">
+        <div class="m-head">
+          <div class="m-img food-photo" id="detail-img"></div>
+          <div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-cat"></p>
+          </div>
+          <button class="m-close" onclick="closeFood()" aria-label="Close">✕</button>
+        </div>
+        <label class="search">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="detail-search"
+            placeholder="Search by name or code"
+            aria-label="Search by name or code"
+            oninput="renderDetail()"
+          />
+        </label>
+        <div class="m-body" id="detail-body">
+          <table class="ft">
+            <thead>
+              <tr>
+                <th class="code" data-key="code">
+                  <button onclick="sortBy('code')">
+                    Code
+                    <svg viewBox="0 0 10 14" aria-hidden="true">
+                      <path class="up" d="M2 5l3-3 3 3" />
+                      <path class="down" d="M2 9l3 3 3-3" />
+                    </svg>
+                  </button>
+                </th>
+                <th data-key="description">
+                  <button onclick="sortBy('description')">
+                    Description
+                    <svg viewBox="0 0 10 14" aria-hidden="true">
+                      <path class="up" d="M2 5l3-3 3 3" />
+                      <path class="down" d="M2 9l3 3 3-3" />
+                    </svg>
+                  </button>
+                </th>
+                <th class="num" data-key="kcal">
+                  <button onclick="sortBy('kcal')">
+                    Energy (kcal)
+                    <svg viewBox="0 0 10 14" aria-hidden="true">
+                      <path class="up" d="M2 5l3-3 3 3" />
+                      <path class="down" d="M2 9l3 3 3-3" />
+                    </svg>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="detail-tbody"></tbody>
+          </table>
+          <div class="empty" id="detail-empty" hidden>No items match your search.</div>
+        </div>
+        <div class="m-foot">
+          <span id="detail-count" aria-live="polite"></span>
+          <span>Source: USDA FNDDS 2021–2023</span>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const PREDICT_URL = "/api/predict-debug";
+
+      const toItems = (rows) =>
+        rows.map(([code, description, kcal]) => ({ code, description, kcal }));
+      const foodData = {
+        burger: {
+          name: "Burger",
+          category: "Burgers",
+          avgCalories: 280.129032,
+          items: toItems([
+            ["27510389", "Big Mac (McDonalds)", 261],
+            ["27510170", "Cheeseburger (Burger King)", 265],
+            ["27510172", "Cheeseburger (McDonalds)", 270],
+            ["27510191", "Cheeseburger slider", 297],
+            ["27510140", "Cheeseburger slider, from fast food", 298],
+            ["27510261", "Cheeseburger, from fast food, 1 large patty", 299],
+            ["27510215", "Cheeseburger, from fast food, 1 medium patty", 296],
+            ["27510160", "Cheeseburger, from fast food, 1 small patty", 299],
+            ["27510190", "Cheeseburger, from school cafeteria", 250],
+            ["27510155", "Cheeseburger, NFS", 296],
+            ["27510246", "Cheeseburger, on wheat bun, 1 large patty", 295],
+            ["27510242", "Cheeseburger, on wheat bun, 1 medium patty", 291],
+            ["27510196", "Cheeseburger, on wheat bun, 1 small patty", 292],
+            ["27510245", "Cheeseburger, on white bun, 1 large patty", 299],
+            ["27510241", "Cheeseburger, on white bun, 1 medium patty", 296],
+            ["27510195", "Cheeseburger, on white bun, 1 small patty", 298],
+            ["27510705", "Chiliburger, with or without cheese, on bun", 232],
+            ["27510386", "Double cheeseburger (Burger King)", 278],
+            ["27510387", "Double cheeseburger (McDonalds)", 282],
+            ["27510405", "Double cheeseburger, from fast food, 2 large patties", 299],
+          ]),
+        },
+        donut: {
+          name: "Donut",
+          category: "Doughnuts, sweet rolls, pastries",
+          avgCalories: 412.538462,
+          items: toItems([
+            ["53520170", "Doughnut holes", 426],
+            ["53520140", "Doughnut, cake type, chocolate icing", 427],
+            ["53520100", "Doughnut, cake type, plain", 434],
+            ["53520130", "Doughnut, cake type, powdered sugar", 431],
+            ["53520135", "Doughnut, cake type, with icing", 431],
+            ["53520120", "Doughnut, chocolate", 417],
+            ["53520160", "Doughnut, chocolate, with chocolate icing", 413],
+            ["53521210", "Doughnut, custard-filled", 363],
+            ["53521230", "Doughnut, custard-filled, with icing", 368],
+            ["53521140", "Doughnut, jelly", 390],
+            ["53520000", "Doughnut, NFS", 426],
+            ["53521110", "Doughnut, yeast type", 421],
+            ["53521130", "Doughnut, yeast type, with chocolate icing", 416],
+          ]),
+        },
+        fries: {
+          name: "Fries",
+          category: "French fries and other fried white potatoes",
+          avgCalories: 220.25,
+          items: toItems([
+            ["71503010", "Potato patty", 171],
+            ["71410000", "Potato skins without topping", 151],
+            ["71411100", "Potato skins, NFS", 199],
+            ["71410500", "Potato skins, with cheese", 199],
+            ["71411000", "Potato skins, with cheese and bacon", 215],
+            ["71505010", "Potato tots, fast food / restaurant", 236],
+            ["71505030", "Potato tots, from fresh, fried or baked", 237],
+            ["71505040", "Potato tots, frozen, baked", 187],
+            ["71505050", "Potato tots, frozen, fried", 237],
+            ["71505060", "Potato tots, frozen, NS as to fried or baked", 237],
+            ["71505000", "Potato tots, NFS", 237],
+            ["71505020", "Potato tots, school", 166],
+            ["71401030", "Potato, french fries, fast food", 312],
+            ["71401015", "Potato, french fries, from fresh, baked", 166],
+            ["71401010", "Potato, french fries, from fresh, fried", 198],
+            ["71401020", "Potato, french fries, from frozen, baked", 158],
+            ["71401032", "Potato, french fries, from frozen, fried", 225],
+            ["71400990", "Potato, french fries, NFS", 225],
+            ["71401000", "Potato, french fries, NS as to fresh or frozen", 225],
+            ["71401031", "Potato, french fries, restaurant", 289],
+          ]),
+        },
+        pizza: {
+          name: "Pizza",
+          category: "Pizza",
+          avgCalories: 264.021978,
+          items: toItems([
+            ["58108000", "Calzone, with cheese, meatless", 389],
+            ["58108010", "Calzone, with meat and cheese", 343],
+            ["58108050", "Pizza rolls", 345],
+            ["58106830", "Pizza with beans and vegetables, thick crust", 225],
+            ["58106820", "Pizza with beans and vegetables, thin crust", 203],
+            ["58106347", "Pizza with cheese and extra vegetables, medium crust", 221],
+            ["58106350", "Pizza with cheese and extra vegetables, thick crust", 240],
+            ["58106345", "Pizza with cheese and extra vegetables, thin crust", 208],
+            ["58106655", "Pizza with extra meat, medium crust", 274],
+            ["58106660", "Pizza with extra meat, thick crust", 278],
+            ["58106650", "Pizza with extra meat, thin crust", 277],
+            ["58106725", "Pizza with meat and vegetables, medium crust", 248],
+            ["58106730", "Pizza with meat and vegetables, thick crust", 259],
+            ["58106720", "Pizza with meat and vegetables, thin crust", 241],
+            ["58106225", "Pizza, cheese, medium crust", 266],
+            ["58106210", "Pizza, cheese, NS as to type of crust", 266],
+            ["58106230", "Pizza, cheese, thick crust", 271],
+            ["58106220", "Pizza, cheese, thin crust", 266],
+            ["58106200", "Pizza, cheese, from frozen, thin crust", 263],
+            ["58106205", "Pizza, cheese, from frozen, thick crust", 268],
+          ]),
+        },
+        taco: {
+          name: "Taco",
+          category: "Burritos and tacos",
+          avgCalories: 210.814815,
+          items: toItems([
+            ["27416300", "Beef taco filling: beef, cheese, tomato, taco sauce", 181],
+            ["58101935", "Taco or tostada salad with chicken", 167],
+            ["58101950", "Taco or tostada salad with chicken and sour cream", 171],
+            ["58101930", "Taco or tostada salad with meat", 179],
+            ["58101945", "Taco or tostada salad with meat and sour cream", 181],
+            ["58101940", "Taco or tostada salad, meatless", 163],
+            ["58102010", "Taco, corn tortilla, beef, cheese", 249],
+            ["58102020", "Taco, corn tortilla, beef, with beans, cheese", 212],
+            ["58102050", "Taco, corn tortilla, chicken, cheese", 211],
+            ["58102060", "Taco, corn tortilla, chicken, with beans, cheese", 193],
+            ["58102030", "Taco, corn tortilla, pork, cheese", 251],
+            ["58102040", "Taco, corn tortilla, pork, with beans, cheese", 214],
+            ["58102070", "Taco, corn tortilla, with beans, cheese", 176],
+            ["58102210", "Taco, fish", 275],
+            ["58102110", "Taco, flour tortilla, beef, cheese", 257],
+            ["58102120", "Taco, flour tortilla, beef, with beans, cheese", 221],
+            ["58102150", "Taco, flour tortilla, chicken, cheese", 220],
+            ["58102160", "Taco, flour tortilla, chicken, with beans, cheese", 202],
+            ["58102130", "Taco, flour tortilla, pork, cheese", 260],
+            ["58102140", "Taco, flour tortilla, pork, with beans, cheese", 222],
+          ]),
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const fileInput = $("file-input"),
+        dropzone = $("dropzone"),
+        dzEmpty = $("dropzone-empty"),
+        dzPreview = $("dropzone-preview"),
+        previewImg = $("preview-img"),
+        analyzingOvl = $("analyzing-overlay"),
+        resultPanel = $("result-panel"),
+        uploadWrapper = $("upload-wrapper"),
+        foodModal = $("food-modal");
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+      function goToPage(p) {
+        document.querySelectorAll(".page").forEach((s) => s.classList.remove("active"));
+        const t = $(p + "-page");
+        if (t) t.classList.add("active");
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((l) => l.classList.toggle("active", l.dataset.page === p));
+        if (p === "history") fetchAndRenderHistory();
+        if (p === "profile") loadProfilePage();
+        document.body.classList.toggle("no-footer", p === "scan");
+        document.body.classList.toggle("is-home", p === "home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-page]");
+        if (!link) return;
+        e.preventDefault();
+        closeSidebar();
+        goToPage(link.dataset.page);
+      });
+
+      const photo = (key) => `--photo:url('/static/img/${key}.jpg')`;
+      const foods = Object.entries(foodData);
+      $("rail").innerHTML = foods
+        .map(
+          ([key, f]) => `
+            <button class="fcard" aria-haspopup="dialog" onclick="openFood('${key}')">
+              <div class="ph food-photo" style="${photo(key)}"><em>↗</em></div>
+              <b>${f.name}</b>
+              <span>${Math.round(f.avgCalories)} kcal on average</span>
+            </button>`,
+        )
+        .join("");
+      $("foodrow").innerHTML = foods
+        .map(([key, f]) => `<div><i class="food-photo" style="${photo(key)}"></i>${f.name}</div>`)
+        .join("");
+      const scrollRail = (direction) =>
+        $("rail").scrollBy({ left: direction * 320, behavior: "smooth" });
+
+      document.querySelectorAll(".acc-q").forEach((button) =>
+        button.addEventListener("click", () => {
+          const item = button.parentElement;
+          const wasOpen = item.classList.contains("open");
+          document.querySelectorAll(".acc-item").forEach((i) => i.classList.remove("open"));
+          if (!wasOpen) item.classList.add("open");
+        }),
+      );
+
+      let curFood = null,
+        sortKey = null,
+        sortDir = 1;
+      function openFood(k) {
+        curFood = k;
+        sortKey = null;
+        $("detail-search").value = "";
+        const f = foodData[k];
+        $("detail-img").style.cssText = photo(k);
+        $("detail-title").textContent = f.name;
+        $("detail-cat").textContent = f.category;
+        renderDetail();
+        foodModal.showModal();
+        $("detail-body").scrollTop = 0;
+      }
+      function closeFood() {
+        foodModal.close();
+      }
+      foodModal.addEventListener("click", (e) => {
+        if (e.target === foodModal) closeFood();
+      });
+      function sortBy(key) {
+        if (sortKey !== key) {
+          sortKey = key;
+          sortDir = 1;
+        } else if (sortDir === 1) sortDir = -1;
+        else sortKey = null;
+        renderDetail();
+        $("detail-body").scrollTop = 0;
+      }
+      function renderDetail() {
+        const f = foodData[curFood],
+          q = $("detail-search").value.trim().toLowerCase();
+        const rows = f.items.filter(
+          (i) => !q || i.description.toLowerCase().includes(q) || i.code.includes(q),
+        );
+        if (sortKey)
+          rows.sort(
+            (a, b) =>
+              sortDir *
+              (sortKey === "kcal" ? a.kcal - b.kcal : a[sortKey].localeCompare(b[sortKey])),
+          );
+        document
+          .querySelectorAll(".ft th")
+          .forEach((h) =>
+            h.dataset.key === sortKey
+              ? h.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending")
+              : h.removeAttribute("aria-sort"),
+          );
+        $("detail-tbody").innerHTML = rows
+          .map(
+            (i) =>
+              `<tr><td class="code">${i.code}</td><td>${i.description}</td><td class="num">${i.kcal}</td></tr>`,
+          )
+          .join("");
+        $("detail-count").textContent = `Showing ${rows.length} of ${f.items.length} items`;
+        $("detail-empty").hidden = rows.length > 0;
+      }
+
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files[0]) processFile(e.target.files[0]);
+      });
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drag-over");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag-over"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-over");
+        const f = e.dataTransfer.files[0];
+        if (f && f.type.startsWith("image/")) processFile(f);
+      });
+      function processFile(file) {
+        const r = new FileReader();
+        r.onload = (e) => {
+          previewImg.src = e.target.result;
+          dzEmpty.hidden = true;
+          dzPreview.hidden = false;
+          dropzone.classList.add("preview-mode");
+          sendPrediction(file);
+        };
+        r.readAsDataURL(file);
+      }
+      function sendPrediction(file) {
+        analyzingOvl.classList.add("show");
+        resultPanel.hidden = true;
+        const fd = new FormData();
+        fd.append("image", file);
+        fetch(PREDICT_URL, { method: "POST", body: fd })
+          .then((r) => {
+            if (!r.ok) throw new Error("Server error " + r.status);
+            return r.json();
+          })
+          .then((d) => {
+            analyzingOvl.classList.remove("show");
+            d.error ? showError(d.error) : showResult(d);
+          })
+          .catch((e) => {
+            analyzingOvl.classList.remove("show");
+            showError(e.message);
+          });
+      }
+      function showResult(d) {
+        if (d.status === "REJECTED") {
+          resultPanel.className = "result-panel rejected";
+          resultPanel.innerHTML = `
+            <h3>No food detected</h3>
+            <p class="r-title">We couldn't tell what this is</p>
+            <p class="r-meta">${d.message || "Try a closer, brighter photo of one of the supported foods."}</p>
+            <span class="r-conf">Confidence ${(d.confidence * 100).toFixed(1)}% · needs 55%</span>`;
+        } else {
+          resultPanel.className = "result-panel";
+          resultPanel.innerHTML = `
+            <div class="r-main">
+              <div>
+                <h3>Detected food</h3>
+                <p class="r-value">${cap(d.class)}</p>
+              </div>
+              <div>
+                <h3>Calories</h3>
+                <p class="r-value">${d.calorie}<span>kcal</span></p>
+              </div>
+            </div>
+            <div class="r-foot">
+              <p class="r-meta">Average from FNDDS (WWEIA category mean)</p>
+              <span class="r-conf">Confidence ${(d.confidence * 100).toFixed(1)}%</span>
+            </div>`;
+        }
+        resultPanel.hidden = false;
+      }
+      function showError(m) {
+        resultPanel.hidden = true;
+        clearError();
+        uploadWrapper.insertAdjacentHTML(
+          "beforeend",
+          `<div class="error-alert">Something went wrong: ${m}. Please try again.</div>`,
+        );
+        setTimeout(clearError, 5000);
+      }
+      function resetUpload() {
+        fileInput.value = "";
+        dzPreview.hidden = true;
+        dzEmpty.hidden = false;
+        dropzone.classList.remove("preview-mode");
+        resultPanel.hidden = true;
+        clearError();
+      }
+      function clearError() {
+        document.querySelector(".error-alert")?.remove();
+      }
+
+      function openSidebar() {
+        $("side").classList.add("open");
+        $("ov").classList.add("open");
+      }
+      function closeSidebar() {
+        $("side").classList.remove("open");
+        $("ov").classList.remove("open");
+      }
+      let currentUser = null;
+      function updateSidebarState() {
+        $("side-guest").hidden = !!currentUser;
+        $("side-user").hidden = !currentUser;
+        $("sidebar-user-email").textContent = currentUser
+          ? currentUser.email
+          : "Estimate calories from your food photo";
+      }
+      const post = (u, b, m = "POST") =>
+        fetch(u, {
+          method: m,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(b),
+        }).then((r) => r.json());
+      function doLogin() {
+        const email = $("login-email").value.trim(),
+          password = $("login-password").value;
+        if (!email || !password) {
+          showToast("Please fill in both fields");
+          return;
+        }
+        post("/api/auth/login", { email, password })
+          .then((d) => {
+            if (d.error) {
+              showToast(d.error);
+              return;
+            }
+            currentUser = d.user;
+            updateSidebarState();
+            showToast("Logged in");
+            goToPage("home");
+          })
+          .catch(() => showToast("Login failed. Please try again."));
+      }
+      function doSignup() {
+        const name = $("signup-name").value.trim(),
+          email = $("signup-email").value.trim(),
+          phone = $("signup-phone").value.trim(),
+          password = $("signup-password").value;
+        if (!name || !email || !password) {
+          showToast("Name, email and password are required");
+          return;
+        }
+        post("/api/auth/signup", { name, email, phone, password })
+          .then((d) => {
+            if (d.error) {
+              showToast(d.error);
+              return;
+            }
+            currentUser = d.user;
+            updateSidebarState();
+            showToast("Welcome, " + name);
+            goToPage("home");
+          })
+          .catch(() => showToast("Sign up failed. Please try again."));
+      }
+      function doLogout() {
+        fetch("/api/auth/logout", { method: "POST" }).then(() => {
+          currentUser = null;
+          updateSidebarState();
+          closeSidebar();
+          showToast("Logged out");
+          goToPage("home");
+        });
+      }
+
+      let profileEditing = false;
+      function loadProfilePage() {
+        if (!currentUser) {
+          goToPage("login");
+          return;
+        }
+        $("profile-display-name").textContent = currentUser.name;
+        $("profile-display-email").textContent = currentUser.email;
+        $("input-name").value = currentUser.name;
+        $("input-email").value = currentUser.email;
+        $("input-phone").value = currentUser.phone || "";
+        setProfileReadonly(true);
+      }
+      function setProfileReadonly(ro) {
+        ["input-name", "input-email", "input-phone"].forEach((i) => ($(i).readOnly = ro));
+        $("profile-edit-btn").textContent = ro ? "Edit profile" : "Save changes";
+        $("profile-cancel-btn").hidden = ro;
+      }
+      function toggleProfileEdit() {
+        if (!profileEditing) {
+          profileEditing = true;
+          setProfileReadonly(false);
+          return;
+        }
+        post(
+          "/api/auth/update",
+          {
+            name: $("input-name").value.trim(),
+            email: $("input-email").value.trim(),
+            phone: $("input-phone").value.trim(),
+          },
+          "PUT",
+        )
+          .then((d) => {
+            if (d.error) {
+              showToast(d.error);
+              return;
+            }
+            currentUser = d.user;
+            profileEditing = false;
+            loadProfilePage();
+            updateSidebarState();
+            showToast("Profile saved");
+          })
+          .catch(() => showToast("Update failed. Please try again."));
+      }
+      function cancelProfileEdit() {
+        profileEditing = false;
+        loadProfilePage();
+      }
+      function doChangePassword() {
+        const o = $("input-old-password").value,
+          n = $("input-new-password").value,
+          c = $("input-confirm-password").value;
+        if (!o || !n || !c) {
+          showToast("Fill in all password fields");
+          return;
+        }
+        if (n !== c) {
+          showToast("New passwords do not match");
+          return;
+        }
+        post("/api/auth/change-password", { old_password: o, new_password: n }, "PUT")
+          .then((d) => {
+            if (d.error) {
+              showToast(d.error);
+              return;
+            }
+            showToast("Password changed");
+            ["input-old-password", "input-new-password", "input-confirm-password"].forEach(
+              (i) => ($(i).value = ""),
+            );
+          })
+          .catch(() => showToast("Could not change password. Please try again."));
+      }
+      function showToast(m) {
+        const t = $("toast");
+        t.textContent = m;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      function fetchAndRenderHistory() {
+        if (!currentUser) {
+          ["history-table-wrapper", "history-summary", "clear-history-btn"].forEach(
+            (i) => ($(i).hidden = true),
+          );
+          $("history-count-label").textContent = "";
+          $("history-empty").hidden = false;
+          $("history-empty").innerHTML = `
+            <h3>Log in to see your history</h3>
+            <p>
+              <a class="link" data-page="login">Log in</a> or
+              <a class="link" data-page="signup">create an account</a>
+              and your scans will be saved here.
+            </p>`;
+          return;
+        }
+        fetch("/api/history")
+          .then((r) => r.json())
+          .then(renderHistory)
+          .catch((e) => console.error(e));
+      }
+      function renderHistory(data) {
+        const empty = $("history-empty"),
+          wrap = $("history-table-wrapper"),
+          tb = $("history-tbody");
+        if (!data || !data.length) {
+          empty.hidden = false;
+          wrap.hidden = true;
+          $("clear-history-btn").hidden = true;
+          $("history-summary").hidden = true;
+          $("history-count-label").textContent = "";
+          empty.innerHTML = `<h3>No scans yet</h3><p>Upload a food photo on the Scan page and it will show up here.</p>`;
+          return;
+        }
+        $("history-summary").hidden = false;
+        const avg = Math.round(data.reduce((s, e) => s + (e.kcal || 0), 0) / data.length);
+        const counts = data.reduce((a, e) => ((a[e.food] = (a[e.food] || 0) + 1), a), {});
+        const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const top = ranked.length === 1 || ranked[0][1] > ranked[1][1] ? ranked[0][0] : null;
+        $("stat-total").textContent = data.length;
+        $("stat-avg").textContent = avg;
+        $("stat-top").textContent = top ? cap(top) : "—";
+        $("history-count-label").textContent =
+          `${data.length} scan${data.length > 1 ? "s" : ""} recorded`;
+        $("clear-history-btn").hidden = false;
+        empty.hidden = true;
+        wrap.hidden = false;
+        tb.innerHTML = data.map(historyRow).join("");
+      }
+      function historyRow(entry, index) {
+        const { id, food, image, timestamp, confidence, kcal } = entry;
+        const thumb = image
+          ? `<img class="thumb" src="data:image/jpeg;base64,${image}" alt="${food}">`
+          : '<div class="thumb"></div>';
+        return `
+          <tr>
+            <td>${index + 1}</td>
+            <td>
+              <div class="scan-item">
+                ${thumb}
+                <div><b>${cap(food)}</b><small>${timestamp || ""}</small></div>
+              </div>
+            </td>
+            <td>${confidence != null ? (confidence * 100).toFixed(1) + "%" : "—"}</td>
+            <td class="k">${kcal != null ? kcal + " kcal" : "—"}</td>
+            <td class="r">
+              <button class="del" onclick="deleteHistoryEntry(${id})" aria-label="Delete scan">✕</button>
+            </td>
+          </tr>`;
+      }
+      function deleteHistoryEntry(id) {
+        fetch("/api/history/" + id, { method: "DELETE" }).then(fetchAndRenderHistory);
+      }
+      function clearHistory() {
+        if (!confirm("Clear all history? This cannot be undone.")) return;
+        fetch("/api/history", { method: "DELETE" }).then(() => {
+          fetchAndRenderHistory();
+          showToast("History cleared");
+        });
+      }
+
+      const footerEl = document.querySelector("footer");
+      new ResizeObserver(() => {
+        if (footerEl.offsetHeight)
+          document.documentElement.style.setProperty(
+            "--foot",
+            footerEl.getBoundingClientRect().height + "px",
+          );
+      }).observe(footerEl);
+      fetch("/api/auth/me")
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.user) {
+            currentUser = d.user;
+            updateSidebarState();
+          }
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>
